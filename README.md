@@ -25,4 +25,7 @@ I also introduced a boolean variable called onGround to prevent Mario from jumpi
 # Tile set
 Using Piskel I was able to make a few different designs for the ground and platforms. I also made some designs for pipes and bricks, although I might not use all of them. There was a bit of trial and error when it came to making the pipes. I had to make sure it fit in the 32x32 scale that we chose as a group. I struggled with giving the illusion that the top of the pipe was thicker and open. A solution I found was to make the sides of the pipe in the pipe_base.png slimmer so that in the pipe_top.png I could use the new extra space to make the pipe thicker.
 
+I made the tile actor class which lets me place tiles onto the main world of the game. the Tile(string name) takes the name of the image as a parameter so that when a new tile is made it can use a different image for it. the setimage(imagename) command shows us which image to use for that specific tile. This allows greenfoot to display the right image for the ground or the floating platforms.
+
+The Myworld class is used to build and arrange the environment the game will use. it adds to the grrenfoot worldclass to act as the main world of the game where the objects are added. The world is 800 pixels wide and 480 pixels long with a cell size of 1 pixel as stated in the code with super(800, 480, 1). This sets the dimensions of the world. It also calls other methods for the ground and the platforms using separate methods for them. Using separate methods makes it easier to maintain the code.
 # Boss
