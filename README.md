@@ -22,6 +22,10 @@ After getting Mario's left and right movement working, I moved on to implementin
 
 I also introduced a boolean variable called onGround to prevent Mario from jumping again while he is already in the air. For initial testing, I used the bottom of the Greenfoot world as a temporary ground level. This allowed me to test Mario's jumping and gravity before implementing collision detection with the platforms designed by my teammate.
 
+After integrating my Mario movement code with the level designed by my teammate, I needed to replace the temporary ground level with proper collision detection. As the ground, platforms, bricks and pipes all use the same Tile class, I was able to use this class to detect collisions with the environment.
+
+I decided to separate horizontal and vertical collision detection to prevent Mario from walking through objects or falling through platforms. I used a for loop to move Mario one pixel at a time and check for collisions during movement. I also added a method to check whether Mario is standing on a tile, allowing him to jump only when he is on the ground.
+
 # Tile set
 Using Piskel I was able to make a few different designs for the ground and platforms. I also made some designs for pipes and bricks, although I might not use all of them. There was a bit of trial and error when it came to making the pipes. I had to make sure it fit in the 32x32 scale that we chose as a group. I struggled with giving the illusion that the top of the pipe was thicker and open. A solution I found was to make the sides of the pipe in the pipe_base.png slimmer so that in the pipe_top.png I could use the new extra space to make the pipe thicker.
 
