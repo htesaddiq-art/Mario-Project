@@ -26,6 +26,14 @@ After integrating my Mario movement code with the level designed by my teammate,
 
 I decided to separate horizontal and vertical collision detection to prevent Mario from walking through objects or falling through platforms. I used a for loop to move Mario one pixel at a time and check for collisions during movement. I also added a method to check whether Mario is standing on a tile, allowing him to jump only when he is on the ground.
 
+After getting Mario's basic movement and jumping working, I moved on to implementing collision detection and character animations. I used the Tile class created by my teammate to prevent Mario from walking through objects and falling through the ground or platforms.
+
+For Mario's character design, I worked with eight different 32x32 pixel-art sprites for standing, walking and jumping in both directions. I imported these images into Greenfoot and created a separate method to change Mario's appearance depending on his movement.
+
+I used an animation counter to alternate between the walking sprites and a boolean variable to keep track of which direction Mario is facing. I also improved the jumping system to prevent Mario from continuously jumping when the spacebar is held down.
+
+I decided to keep the movement, collision detection and animation logic in separate methods to make the code easier to understand, maintain and test.
+
 # Tile set
 Using Piskel I was able to make a few different designs for the ground and platforms. I also made some designs for pipes and bricks, although I might not use all of them. There was a bit of trial and error when it came to making the pipes. I had to make sure it fit in the 32x32 scale that we chose as a group. I struggled with giving the illusion that the top of the pipe was thicker and open. A solution I found was to make the sides of the pipe in the pipe_base.png slimmer so that in the pipe_top.png I could use the new extra space to make the pipe thicker.
 
