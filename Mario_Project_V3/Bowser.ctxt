@@ -1,0 +1,23 @@
+#BlueJ class context
+comment0.target=Bowser
+comment0.text=\r\n\ Boss\ enemy\ -\ Bowser\ (only\ this\ class\ was\ written/edited).\r\n\r\n\ Features\ that\ work\ entirely\ inside\ this\ class\:\r\n\ -\ 64x64\ placeholder\ image\ (2x\ Mario's\ size)\r\n\ -\ Boss\ HP\ system\r\n\ -\ Head-only\ hit\ detection\r\n\ -\ Invincibility\ frames\ +\ flash\ when\ hit\r\n\ -\ Simple\ left/right\ patrol\r\n\ -\ Knockback\ on\ Mario\ by\ moving\ him\ upward\ (no\ Mario\ code\ changed)\r\n\ -\ Self-removal\ when\ defeated\r\n\r\n\ Note\:\ You\ still\ need\ to\ add\ Bowser\ to\ the\ world\ yourself,\ e.g.\ in\ MyWorld\:\r\n\ \ \ addObject(new\ Bowser(),\ x,\ y);\r\n\r\n\ @version\ 1.0\ (Bowser-only)\r\n
+comment1.params=
+comment1.target=Bowser()
+comment2.params=
+comment2.target=void\ act()
+comment3.params=
+comment3.target=void\ simplePatrol()
+comment3.text=\r\n\ Simple\ left-right\ patrol\ so\ Bowser\ is\ not\ completely\ static.\r\n
+comment4.params=
+comment4.target=void\ checkHeadStomp()
+comment4.text=\r\n\ Only\ take\ damage\ when\ Mario\ hits\ from\ above\ (head\ stomp).\r\n\ Also\ applies\ a\ simple\ upward\ knockback\ to\ Mario\ by\ moving\ him\r\n\ (no\ changes\ needed\ in\ Mario's\ class).\r\n
+comment5.params=amount
+comment5.target=void\ takeDamage(int)
+comment5.text=\r\n\ Reduce\ HP\ and\ start\ invincibility\ frames.\r\n
+comment6.params=
+comment6.target=int\ getHP()
+comment7.params=
+comment7.target=int\ getMaxHP()
+comment8.params=
+comment8.target=boolean\ isAlive()
+numComments=9
