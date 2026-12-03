@@ -37,4 +37,5 @@ I decided to keep the movement, collision detection and animation logic in separ
 # Tile set
 Using Piskel I was able to make a few different designs for the ground and platforms. I also made some designs for pipes and bricks, although I might not use all of them. There was a bit of trial and error when it came to making the pipes. I had to make sure it fit in the 32x32 scale that we chose as a group. I struggled with giving the illusion that the top of the pipe was thicker and open. A solution I found was to make the sides of the pipe in the pipe_base.png slimmer so that in the pipe_top.png I could use the new extra space to make the pipe thicker.
 
+I used a string as a map for the buildLevel() method I made. The method reads the map and places the tiles and gorund according to what is on the map. it counts each character in the string as a 32x32 square and places the correct tile depending on what character is in that positon.
 # Boss
