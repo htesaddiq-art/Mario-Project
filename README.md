@@ -40,6 +40,12 @@ I also implemented an upward knockback system by applying a negative value to Ma
 
 I added a separate method to check whether Mario is falling to prevent Bowser from taking damage when Mario is travelling upwards. Both classes now communicate with each other to handle damage detection and knockback correctly.
 
+After integrating my code with Bowser's behaviour, I tested the damage detection and knockback mechanics. Mario was able to jump onto Bowser's head without taking damage, whilst touching Bowser's body correctly reduced Mario's health.
+
+The upward knockback worked as intended by applying a negative value to Mario's vertical velocity and allowing the existing gravity system to control his movement afterwards. I also tested the damage cooldown to ensure Mario did not lose all his health immediately when touching Bowser.
+
+All the planned tests were successful, and Mario's existing movement, collision detection and character animations continued to work correctly after the new features were introduced.
+
 # Tile set
 Using Piskel I was able to make a few different designs for the ground and platforms. I also made some designs for pipes and bricks, although I might not use all of them. There was a bit of trial and error when it came to making the pipes. I had to make sure it fit in the 32x32 scale that we chose as a group. I struggled with giving the illusion that the top of the pipe was thicker and open. A solution I found was to make the sides of the pipe in the pipe_base.png slimmer so that in the pipe_top.png I could use the new extra space to make the pipe thicker.
 
