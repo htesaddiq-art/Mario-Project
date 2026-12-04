@@ -34,6 +34,12 @@ I used an animation counter to alternate between the walking sprites and a boole
 
 I decided to keep the movement, collision detection and animation logic in separate methods to make the code easier to understand, maintain and test.
 
+After discussing the boss fight with my teammate, I implemented hit detection to distinguish between Mario touching Bowser's body and jumping onto his head. This allows Mario to attack Bowser without losing health, whilst contact with Bowser's body causes Mario to take damage.
+
+I also implemented an upward knockback system by applying a negative value to Mario's vertical velocity when he lands on Bowser's head. I used the existing gravity system to make the bounce look more natural.
+
+I added a separate method to check whether Mario is falling to prevent Bowser from taking damage when Mario is travelling upwards. Both classes now communicate with each other to handle damage detection and knockback correctly.
+
 # Tile set
 Using Piskel I was able to make a few different designs for the ground and platforms. I also made some designs for pipes and bricks, although I might not use all of them. There was a bit of trial and error when it came to making the pipes. I had to make sure it fit in the 32x32 scale that we chose as a group. I struggled with giving the illusion that the top of the pipe was thicker and open. A solution I found was to make the sides of the pipe in the pipe_base.png slimmer so that in the pipe_top.png I could use the new extra space to make the pipe thicker.
 
