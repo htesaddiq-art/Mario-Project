@@ -2,16 +2,19 @@
 First Year University Project
 
 # 1.Project Overview
-The goal of this project is to create a solution to implement a the requirements presented to us. The requirements are listemd bellow. The camera should also move as Mario moves through the level so the player can continue the level.
-1. Implement a tilemap for the level as an array of objects. It should load up at the start of the game and mario should be able to jump on the tiles.
+The goal of this project is to create a solution to implement the requirements presented to us. The requirements are listemd bellow.
+
+1. Implement a Tilemap for the level as an array of objects. It should load up at the start of the game and mario should be able to jump on the tiles. The camera should also move as Mario moves through the level so the player can continue the level.
+
 2. Implement a movement system for Mario, allowing him to traverse through the level under the players control. Collision detection should also be used when Mario comes into contact with blocks and platforms.
-3. Implement a boss fight at the end of the level. The boss should have different attacks and animations as well as sound effects.
+
+3.  Implement a boss fight at the end of the level. The boss should have different attacks and animations as well as sound effects.
 
 We have decided who is doing what. Prahalath is doing movement, Rishad is doing the boss and Tesadiq is doing Tile set. We decided this in person.
 
 To make the game as best as possible we have decided to focus on the boss battle. That allows us to fully implement the requirements to the best of out ability.
 
-# Mario and Movement
+# Mario and Movement (Prahalath)
 For my part of the project, I will be focusing on Mario's design, movement and collision detection. I plan to use Piskel to create Mario's character design using the 32x32 scale that we agreed on as a group. I also want to create different sprites for when Mario is standing still, walking and jumping to make his movement look more natural.
 
 For the movement, I will be using Java in Greenfoot to allow Mario to move left and right, as well as jump. I will also need to implement gravity and collision detection so that Mario can jump onto platforms without falling through them. Another part of my task is to make Mario take damage when he comes into contact with Bowser. However, this will be implemented and tested once my teammate has completed Bowser's design and behaviour.
@@ -46,10 +49,15 @@ The upward knockback worked as intended by applying a negative value to Mario's 
 
 All the planned tests were successful, and Mario's existing movement, collision detection and character animations continued to work correctly after the new features were introduced.
 
-# Tile set
+# Tile set (Tesaddiq)
 Using Piskel I was able to make a few different designs for the ground and platforms. I also made some designs for pipes and bricks, although I might not use all of them. There was a bit of trial and error when it came to making the pipes. I had to make sure it fit in the 32x32 scale that we chose as a group. I struggled with giving the illusion that the top of the pipe was thicker and open. A solution I found was to make the sides of the pipe in the pipe_base.png slimmer so that in the pipe_top.png I could use the new extra space to make the pipe thicker.
 
 I used a string as a map for the buildLevel() method I made. The method reads the map and places the tiles and gorund according to what is on the map. it counts each character in the string as a 32x32 square and places the correct tile depending on what character is in that positon.
 
-I also have a moveCamera() method. It does not actually move the camera. it instead gives us an illusion of it.
-# Boss
+I also have a moveCamera() method. It does not actually move the camera. it instead gives us an illusion of it. It wait dor Mario to reach the middle of the screen. Once this happens all the tiles on the screen shift continusly until Mario reaches the end of the level. The code also works to keep Mario and bowser where they need to be on the screen by moving them as well.
+
+I also have a started() method. This is already built into the Greenfoots world class and it begins once the game plays. I have used it to start playing the background music. I use the stopped() to pause the music when the game is paused. It lets the game remember where to continue from once resumed. Without the stopped() the music continues playing when paused.
+
+The checkWin() method gives the player a win condition. It checks if bowser is still in play. Once Bowser is defeated it will present the player with a "you win" message and play the victory music. The game also stops which lets players replay the game if they wish.
+
+# Boss (Rishad)
