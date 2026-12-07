@@ -54,10 +54,23 @@ Using Piskel I was able to make a few different designs for the ground and platf
 
 I used a string as a map for the buildLevel() method I made. The method reads the map and places the tiles and gorund according to what is on the map. it counts each character in the string as a 32x32 square and places the correct tile depending on what character is in that positon.
 
-I also have a moveCamera() method. It does not actually move the camera. it instead gives us an illusion of it. It wait dor Mario to reach the middle of the screen. Once this happens all the tiles on the screen shift continusly until Mario reaches the end of the level. The code also works to keep Mario and bowser where they need to be on the screen by moving them as well.
+I also have a moveCamera() method. It does not actually move the camera. it instead gives us an illusion of it. It waits for Mario to reach the middle of the screen. Once this happens all the tiles on the screen shift continusly until Mario reaches the end of the level. The code also works to keep Mario and bowser where they need to be on the screen by moving them as well.
 
 I also have a started() method. This is already built into the Greenfoots world class and it begins once the game plays. I have used it to start playing the background music. I use the stopped() to pause the music when the game is paused. It lets the game remember where to continue from once resumed. Without the stopped() the music continues playing when paused.
 
 The checkWin() method gives the player a win condition. It checks if bowser is still in play. Once Bowser is defeated it will present the player with a "you win" message and play the victory music. The game also stops which lets players replay the game if they wish.
 
 # Boss (Rishad)
+I got started on the Boss by making a still placeholder sprite with a dimension of 64x64. The size is larger to show this enemy is of a higher significance and should be prioritized as the 'Boss' enemy to the player. After that was completed I got started on the code.
+
+This project was coded on Greenfoot Java, so under the Actors class I created a subclass named 'Bowser'. As I worked through adding each feature, I would add a comment listing that feature, slowly completing my checklist of priorities. The first was to give Bowser HP. First I needed to create a integer variable named maxHP to give him 10 hit points, and another integer variable named hp and assigned him 10 hp so he starts at full maxHP. In an act() loop, when the game runs it constantly checks the HP, and if HP is less than or equal to 0, Bowser gets removed.
+
+I created a variable that makes Bowser patrol walking left and right. It is simple, but to be touched on later. I then used the constructor to add the placeholder image for the Boss to represent Bowser as the normalImage, and created a separate hurtImage, which I edited through the code to be set under a red transparent box to fill the image. This will be used later. I then call simplepatrol in the act() loop so it constantly runs.
+
+I created a method called checkHeadStomp(), the code checks if the invincibility timer is higher than zero. I wasn't able to access Mario's current code from my teammate, but I was able to check for the Actor 'Mario'. The code stops if Mario isn't there. The code finds Mario if he is touching Bowser, it then calculates Mario's feet and Bowser's head area. If both Mario's feet and Bowser's head align properly, the stomp reduces Bowser's HP and pushes him upwards 22 pixels. 
+
+I then worked on the takeDamage() module, which simply put, checks the current HP and reduces it by 1, then it starts the invincibility timer so he doesn't get hit again immediately.
+
+To ensure that the Boss wouldn't immediately die after colliding with his hitbox once, it was important to give him an invincibility timer in between hits. I assigned him 30 frames of invincibility. The act() loop then checks as soon as his HP goes down, what the invincibility timer is at. The code then alternates between the red and normal picture every few frames so the player can see Bowser was hit clearly. 
+
+This is what I had done for the version one, I then waited for my teammates to work on a few functions on their side. I was only able to work on Bowser's code, so I waited for my teammates to make sure Mario can get damaged by Bowser's body, but not his head, and that Bowser automatically spawns in the game instead of having to drag and drop him in.
